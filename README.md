@@ -10,16 +10,16 @@ Covered so far: every error class in [youtube-transcript-api](https://github.com
 | Error | Base class | Status | Page |
 |---|---|---|---|
 | `IpBlocked` | `RequestBlocked` | Reproduced on 2026-10-17 | [IpBlocked](errors/ipblocked.md) |
-| `RequestBlocked` | `CouldNotRetrieveTranscript` | Reproduced on 2026-11-23 | [RequestBlocked](errors/requestblocked.md) |
-| `TranscriptsDisabled` | `CouldNotRetrieveTranscript` | Raised a different error on 2026-11-30 | [TranscriptsDisabled](errors/transcriptsdisabled.md) |
-| `NoTranscriptFound` | `CouldNotRetrieveTranscript` | Raised a different error on 2026-11-30 | [NoTranscriptFound](errors/notranscriptfound.md) |
-| `NotTranslatable` | `CouldNotRetrieveTranscript` | Raised a different error on 2026-11-30 | [NotTranslatable](errors/nottranslatable.md) |
-| `TranslationLanguageNotAvailable` | `CouldNotRetrieveTranscript` | Raised a different error on 2026-11-30 | [TranslationLanguageNotAvailable](errors/translationlanguagenotavailable.md) |
-| `AgeRestricted` | `CouldNotRetrieveTranscript` | Raised a different error on 2026-11-30 | [AgeRestricted](errors/agerestricted.md) |
+| `RequestBlocked` | `CouldNotRetrieveTranscript` | Reproduced on 2026-12-07 | [RequestBlocked](errors/requestblocked.md) |
+| `TranscriptsDisabled` | `CouldNotRetrieveTranscript` | Raised a different error on 2026-11-30 (latest attempt 2026-12-07 was blocked) | [TranscriptsDisabled](errors/transcriptsdisabled.md) |
+| `NoTranscriptFound` | `CouldNotRetrieveTranscript` | Raised a different error on 2026-11-30 (latest attempt 2026-12-07 was blocked) | [NoTranscriptFound](errors/notranscriptfound.md) |
+| `NotTranslatable` | `CouldNotRetrieveTranscript` | Raised a different error on 2026-11-30 (latest attempt 2026-12-07 was blocked) | [NotTranslatable](errors/nottranslatable.md) |
+| `TranslationLanguageNotAvailable` | `CouldNotRetrieveTranscript` | Raised a different error on 2026-11-30 (latest attempt 2026-12-07 was blocked) | [TranslationLanguageNotAvailable](errors/translationlanguagenotavailable.md) |
+| `AgeRestricted` | `CouldNotRetrieveTranscript` | Raised a different error on 2026-11-30 (latest attempt 2026-12-07 was blocked) | [AgeRestricted](errors/agerestricted.md) |
 | `PoTokenRequired` | `CouldNotRetrieveTranscript` | Not reproduced yet | [PoTokenRequired](errors/potokenrequired.md) |
-| `VideoUnavailable` | `CouldNotRetrieveTranscript` | Raised a different error on 2026-11-30 | [VideoUnavailable](errors/videounavailable.md) |
-| `InvalidVideoId` | `CouldNotRetrieveTranscript` | Raised a different error on 2026-11-30 | [InvalidVideoId](errors/invalidvideoid.md) |
-| `VideoUnplayable` | `CouldNotRetrieveTranscript` | Raised a different error on 2026-11-30 | [VideoUnplayable](errors/videounplayable.md) |
+| `VideoUnavailable` | `CouldNotRetrieveTranscript` | Raised a different error on 2026-11-30 (latest attempt 2026-12-07 was blocked) | [VideoUnavailable](errors/videounavailable.md) |
+| `InvalidVideoId` | `CouldNotRetrieveTranscript` | Raised a different error on 2026-11-30 (latest attempt 2026-12-07 was blocked) | [InvalidVideoId](errors/invalidvideoid.md) |
+| `VideoUnplayable` | `CouldNotRetrieveTranscript` | Raised a different error on 2026-11-30 (latest attempt 2026-12-07 was blocked) | [VideoUnplayable](errors/videounplayable.md) |
 | `YouTubeRequestFailed` | `CouldNotRetrieveTranscript` | Not reproduced yet | [YouTubeRequestFailed](errors/youtuberequestfailed.md) |
 | `YouTubeDataUnparsable` | `CouldNotRetrieveTranscript` | Not reproduced yet | [YouTubeDataUnparsable](errors/youtubedataunparsable.md) |
 | `FailedToCreateConsentCookie` | `CouldNotRetrieveTranscript` | Not reproduced yet | [FailedToCreateConsentCookie](errors/failedtocreateconsentcookie.md) |

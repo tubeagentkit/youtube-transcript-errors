@@ -4,7 +4,7 @@
 
 Raised by `youtube-transcript-api` (1.2.4 read) as `NotTranslatable`, a subclass of `CouldNotRetrieveTranscript`.
 
-**Status:** Raised a different error on 2026-11-30
+**Status:** Raised a different error on 2026-11-30 (latest attempt 2026-12-07 was blocked)
 
 ## What it means
 
@@ -41,6 +41,7 @@ Nothing recorded yet. If you know what another tool prints for this situation, p
 
 | Date | Environment | Library | Result | What was observed |
 |---|---|---|---|---|
+| 2026-12-07 | GitHub Actions runner (ubuntu-latest, hosted cloud IP) | 1.2.6 | Inconclusive (network blocked) | not attempted, RequestBlocked was raised earlier in this run |
 | 2026-11-30 | GitHub Actions runner (ubuntu-latest, hosted cloud IP) | 1.2.5 | Raised a different error | YouTubeRequestFailed raised instead |
 | 2026-11-23 | GitHub Actions runner (ubuntu-latest, hosted cloud IP) | 1.2.5 | Inconclusive (network blocked) | not attempted, RequestBlocked was raised earlier in this run |
 | 2026-11-16 | GitHub Actions runner (ubuntu-latest, hosted cloud IP) | 1.2.5 | Inconclusive (network blocked) | not attempted, RequestBlocked was raised earlier in this run |
