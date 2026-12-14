@@ -2,6 +2,13 @@
   "TranscriptsDisabled": {
     "runs": [
       {
+        "date": "2026-12-14",
+        "env": "GitHub Actions runner (ubuntu-latest, hosted cloud IP)",
+        "lib_version": "1.2.6",
+        "result": "blocked",
+        "observed": "RequestBlocked raised instead"
+      },
+      {
         "date": "2026-12-07",
         "env": "GitHub Actions runner (ubuntu-latest, hosted cloud IP)",
         "lib_version": "1.2.6",
@@ -83,6 +90,13 @@
   "VideoUnavailable": {
     "runs": [
       {
+        "date": "2026-12-14",
+        "env": "GitHub Actions runner (ubuntu-latest, hosted cloud IP)",
+        "lib_version": "1.2.6",
+        "result": "blocked",
+        "observed": "not attempted, RequestBlocked was raised earlier in this run"
+      },
+      {
         "date": "2026-12-07",
         "env": "GitHub Actions runner (ubuntu-latest, hosted cloud IP)",
         "lib_version": "1.2.6",
@@ -163,6 +177,13 @@
   },
   "VideoUnplayable": {
     "runs": [
+      {
+        "date": "2026-12-14",
+        "env": "GitHub Actions runner (ubuntu-latest, hosted cloud IP)",
+        "lib_version": "1.2.6",
+        "result": "blocked",
+        "observed": "not attempted, RequestBlocked was raised earlier in this run"
+      },
       {
         "date": "2026-12-07",
         "env": "GitHub Actions runner (ubuntu-latest, hosted cloud IP)",
@@ -256,6 +277,13 @@
   "InvalidVideoId": {
     "runs": [
       {
+        "date": "2026-12-14",
+        "env": "GitHub Actions runner (ubuntu-latest, hosted cloud IP)",
+        "lib_version": "1.2.6",
+        "result": "blocked",
+        "observed": "not attempted, RequestBlocked was raised earlier in this run"
+      },
+      {
         "date": "2026-12-07",
         "env": "GitHub Actions runner (ubuntu-latest, hosted cloud IP)",
         "lib_version": "1.2.6",
@@ -329,6 +357,13 @@
   },
   "NoTranscriptFound": {
     "runs": [
+      {
+        "date": "2026-12-14",
+        "env": "GitHub Actions runner (ubuntu-latest, hosted cloud IP)",
+        "lib_version": "1.2.6",
+        "result": "blocked",
+        "observed": "not attempted, RequestBlocked was raised earlier in this run"
+      },
       {
         "date": "2026-12-07",
         "env": "GitHub Actions runner (ubuntu-latest, hosted cloud IP)",
@@ -404,6 +439,13 @@
   "NotTranslatable": {
     "runs": [
       {
+        "date": "2026-12-14",
+        "env": "GitHub Actions runner (ubuntu-latest, hosted cloud IP)",
+        "lib_version": "1.2.6",
+        "result": "blocked",
+        "observed": "not attempted, RequestBlocked was raised earlier in this run"
+      },
+      {
         "date": "2026-12-07",
         "env": "GitHub Actions runner (ubuntu-latest, hosted cloud IP)",
         "lib_version": "1.2.6",
@@ -477,6 +519,13 @@
   },
   "TranslationLanguageNotAvailable": {
     "runs": [
+      {
+        "date": "2026-12-14",
+        "env": "GitHub Actions runner (ubuntu-latest, hosted cloud IP)",
+        "lib_version": "1.2.6",
+        "result": "blocked",
+        "observed": "not attempted, RequestBlocked was raised earlier in this run"
+      },
       {
         "date": "2026-12-07",
         "env": "GitHub Actions runner (ubuntu-latest, hosted cloud IP)",
@@ -552,6 +601,13 @@
   "AgeRestricted": {
     "runs": [
       {
+        "date": "2026-12-14",
+        "env": "GitHub Actions runner (ubuntu-latest, hosted cloud IP)",
+        "lib_version": "1.2.6",
+        "result": "blocked",
+        "observed": "not attempted, RequestBlocked was raised earlier in this run"
+      },
+      {
         "date": "2026-12-07",
         "env": "GitHub Actions runner (ubuntu-latest, hosted cloud IP)",
         "lib_version": "1.2.6",
@@ -625,6 +681,13 @@
   },
   "RequestBlocked": {
     "runs": [
+      {
+        "date": "2026-12-14",
+        "env": "GitHub Actions runner (ubuntu-latest, hosted cloud IP)",
+        "lib_version": "1.2.6",
+        "result": "reproduced",
+        "observed": "raised while trying the TranscriptsDisabled repro"
+      },
       {
         "date": "2026-12-07",
         "env": "GitHub Actions runner (ubuntu-latest, hosted cloud IP)",
