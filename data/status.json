@@ -2,6 +2,13 @@
   "TranscriptsDisabled": {
     "runs": [
       {
+        "date": "2026-12-21",
+        "env": "GitHub Actions runner (ubuntu-latest, hosted cloud IP)",
+        "lib_version": "1.2.6",
+        "result": "blocked",
+        "observed": "IpBlocked raised instead"
+      },
+      {
         "date": "2026-12-14",
         "env": "GitHub Actions runner (ubuntu-latest, hosted cloud IP)",
         "lib_version": "1.2.6",
@@ -89,6 +96,13 @@
   },
   "VideoUnavailable": {
     "runs": [
+      {
+        "date": "2026-12-21",
+        "env": "GitHub Actions runner (ubuntu-latest, hosted cloud IP)",
+        "lib_version": "1.2.6",
+        "result": "blocked",
+        "observed": "not attempted, IpBlocked was raised earlier in this run"
+      },
       {
         "date": "2026-12-14",
         "env": "GitHub Actions runner (ubuntu-latest, hosted cloud IP)",
@@ -178,6 +192,13 @@
   "VideoUnplayable": {
     "runs": [
       {
+        "date": "2026-12-21",
+        "env": "GitHub Actions runner (ubuntu-latest, hosted cloud IP)",
+        "lib_version": "1.2.6",
+        "result": "blocked",
+        "observed": "not attempted, IpBlocked was raised earlier in this run"
+      },
+      {
         "date": "2026-12-14",
         "env": "GitHub Actions runner (ubuntu-latest, hosted cloud IP)",
         "lib_version": "1.2.6",
@@ -266,6 +287,13 @@
   "IpBlocked": {
     "runs": [
       {
+        "date": "2026-12-21",
+        "env": "GitHub Actions runner (ubuntu-latest, hosted cloud IP)",
+        "lib_version": "1.2.6",
+        "result": "reproduced",
+        "observed": "raised while trying the TranscriptsDisabled repro"
+      },
+      {
         "date": "2026-10-17",
         "env": "home network, India (residential)",
         "lib_version": "1.2.4",
@@ -276,6 +304,13 @@
   },
   "InvalidVideoId": {
     "runs": [
+      {
+        "date": "2026-12-21",
+        "env": "GitHub Actions runner (ubuntu-latest, hosted cloud IP)",
+        "lib_version": "1.2.6",
+        "result": "blocked",
+        "observed": "not attempted, IpBlocked was raised earlier in this run"
+      },
       {
         "date": "2026-12-14",
         "env": "GitHub Actions runner (ubuntu-latest, hosted cloud IP)",
@@ -358,6 +393,13 @@
   "NoTranscriptFound": {
     "runs": [
       {
+        "date": "2026-12-21",
+        "env": "GitHub Actions runner (ubuntu-latest, hosted cloud IP)",
+        "lib_version": "1.2.6",
+        "result": "blocked",
+        "observed": "not attempted, IpBlocked was raised earlier in this run"
+      },
+      {
         "date": "2026-12-14",
         "env": "GitHub Actions runner (ubuntu-latest, hosted cloud IP)",
         "lib_version": "1.2.6",
@@ -438,6 +480,13 @@
   },
   "NotTranslatable": {
     "runs": [
+      {
+        "date": "2026-12-21",
+        "env": "GitHub Actions runner (ubuntu-latest, hosted cloud IP)",
+        "lib_version": "1.2.6",
+        "result": "blocked",
+        "observed": "not attempted, IpBlocked was raised earlier in this run"
+      },
       {
         "date": "2026-12-14",
         "env": "GitHub Actions runner (ubuntu-latest, hosted cloud IP)",
@@ -520,6 +569,13 @@
   "TranslationLanguageNotAvailable": {
     "runs": [
       {
+        "date": "2026-12-21",
+        "env": "GitHub Actions runner (ubuntu-latest, hosted cloud IP)",
+        "lib_version": "1.2.6",
+        "result": "blocked",
+        "observed": "not attempted, IpBlocked was raised earlier in this run"
+      },
+      {
         "date": "2026-12-14",
         "env": "GitHub Actions runner (ubuntu-latest, hosted cloud IP)",
         "lib_version": "1.2.6",
@@ -600,6 +656,13 @@
   },
   "AgeRestricted": {
     "runs": [
+      {
+        "date": "2026-12-21",
+        "env": "GitHub Actions runner (ubuntu-latest, hosted cloud IP)",
+        "lib_version": "1.2.6",
+        "result": "blocked",
+        "observed": "not attempted, IpBlocked was raised earlier in this run"
+      },
       {
         "date": "2026-12-14",
         "env": "GitHub Actions runner (ubuntu-latest, hosted cloud IP)",
