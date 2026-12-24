@@ -2,7 +2,7 @@
 
 > (defined, see source)
 
-Raised by `youtube-transcript-api` (1.2.4 read) as `CookieInvalid`, a subclass of `CookieError`.
+Raised by `youtube-transcript-api` (1.2.6 read) as `CookieInvalid`, a subclass of `CookieError`.
 
 **Status:** Cannot be triggered in this version (never raised in the source)
 
@@ -12,11 +12,11 @@ Legacy, like CookieError.
 
 ## What triggers it
 
-Defined but never raised in 1.2.4. (read from the library source)
+Defined but never raised in 1.2.6. (read from the library source)
 
 ## Reproduce
 
-Cannot be triggered in 1.2.4.
+Cannot be triggered in 1.2.6.
 
 ## What to do
 

@@ -4,9 +4,9 @@
 
 The library's message goes on to list the usual causes: too many requests from the IP, or requests coming from a cloud provider IP (AWS, Google Cloud Platform, Azure and similar).
 
-Raised by `youtube-transcript-api` (1.2.4 read) as `IpBlocked`, a subclass of `RequestBlocked`.
+Raised by `youtube-transcript-api` (1.2.6 read) as `IpBlocked`, a subclass of `RequestBlocked`.
 
-**Status:** Reproduced on 2026-12-21
+**Status:** Reproduced on 2026-12-24
 
 ## What it means
 
@@ -16,12 +16,33 @@ YouTube refused to serve this IP address. The video itself may be perfectly fine
 
 YouTube answers with HTTP 429, or the page it returns contains a reCAPTCHA form (`class="g-recaptcha"`). (read from the library source)
 
+## A common cause
+
+Calling `translate()`. YouTube often answers requests for machine-translated captions with HTTP 429, and the library reports every 429 as `IpBlocked`, even when the original captions still download from the same connection.
+
+The [library's maintainer describes it](https://github.com/jdepoix/youtube-transcript-api/issues/572#issuecomment-3877896334) as bot protection on the translated transcripts that proxies cannot easily work around, and says that waiting 30 to 60 seconds before the translated request helps sometimes, not always.
+
+To tell the two cases apart, fetch the original first:
+
+```python
+from youtube_transcript_api import IpBlocked, YouTubeTranscriptApi
+
+track = YouTubeTranscriptApi().list("arj7oStGLkU").find_transcript(["en"])
+original = track.fetch()  # IpBlocked here: the network is blocked
+
+try:
+    translated = track.translate("es").fetch()
+except IpBlocked:
+    translated = None  # only the translation was refused
+```
+
 ## Reproduce
 
 No fixed video reproduces it. It depends on the network the request comes from: send enough requests from one IP, or run from a datacenter IP.
 
 ## What to do
 
+- If only `translate()` fails, keep the original captions and translate the text with another tool. Changing network may not help.
 - Stop and wait. How long a block lasts varies. On one home IP (2026-10-17) it lifted after roughly 25 minutes and came back soon after requests resumed at about ten a minute, so back off and slow down instead of retrying in a loop.
 - Run the code from a different network, for example a home or office connection instead of a cloud server.
 - Send the requests through a proxy provider. The library supports proxy configuration.
@@ -33,16 +54,19 @@ No fixed video reproduces it. It depends on the network the request comes from: 
 | Tool | What it prints | Observed |
 |---|---|---|
 | yt-dlp | Bot checks surface as `Sign in to confirm you're not a bot` (HTTP 429 and sign-in walls are reported differently from the library). | not verified here |
+| yt-dlp | `Unable to download video subtitles for 'es': HTTP Error 429: Too Many Requests` for machine-translated captions. The original automatic track (`--sub-langs en-orig`) downloaded from the same connection. See [yt-dlp issue 13831](https://github.com/yt-dlp/yt-dlp/issues/13831#issuecomment-3712613129). | 2026-12-24, home network, India |
 
 ## Related
 
 - [RequestBlocked](requestblocked.md)
 - [YouTubeRequestFailed](youtuberequestfailed.md)
+- [NotTranslatable](nottranslatable.md)
 
 ## Verification history
 
 | Date | Environment | Library | Result | What was observed |
 |---|---|---|---|---|
+| 2026-12-24 | home network, India (residential) | 1.2.6 | Reproduced | translate("es").fetch() raised IpBlocked 6 times out of 6 on two videos (gQmPD4I62rU, arj7oStGLkU), while the original captions downloaded before and after. One more try after a 60 second wait also failed. After about 30 caption requests in 45 minutes the original captions raised IpBlocked too. |
 | 2026-12-21 | GitHub Actions runner (ubuntu-latest, hosted cloud IP) | 1.2.6 | Reproduced | raised while trying the TranscriptsDisabled repro |
 | 2026-10-17 | home network, India (residential) | 1.2.4 | Reproduced | IpBlocked raised for two videos after many test requests from the same IP that day. yt-dlp fetched subtitles from that IP a few minutes later, and the library worked again after roughly 25 minutes. |
 

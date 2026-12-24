@@ -4,7 +4,7 @@
 
 Same text as IpBlocked. IpBlocked is a subclass of RequestBlocked.
 
-Raised by `youtube-transcript-api` (1.2.4 read) as `RequestBlocked`, a subclass of `CouldNotRetrieveTranscript`.
+Raised by `youtube-transcript-api` (1.2.6 read) as `RequestBlocked`, a subclass of `CouldNotRetrieveTranscript`.
 
 **Status:** Reproduced on 2026-12-14
 

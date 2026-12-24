@@ -4,7 +4,7 @@
 
 The library adds that cookie authentication is temporarily unsupported.
 
-Raised by `youtube-transcript-api` (1.2.4 read) as `AgeRestricted`, a subclass of `CouldNotRetrieveTranscript`.
+Raised by `youtube-transcript-api` (1.2.6 read) as `AgeRestricted`, a subclass of `CouldNotRetrieveTranscript`.
 
 **Status:** Raised a different error on 2026-11-30 (latest attempt 2026-12-21 was blocked)
 

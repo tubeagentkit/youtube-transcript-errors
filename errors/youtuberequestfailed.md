@@ -2,7 +2,7 @@
 
 > Request to YouTube failed: {reason}
 
-Raised by `youtube-transcript-api` (1.2.4 read) as `YouTubeRequestFailed`, a subclass of `CouldNotRetrieveTranscript`.
+Raised by `youtube-transcript-api` (1.2.6 read) as `YouTubeRequestFailed`, a subclass of `CouldNotRetrieveTranscript`.
 
 **Status:** Not reproduced yet
 

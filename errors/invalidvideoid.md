@@ -2,7 +2,7 @@
 
 > You provided an invalid video id. Make sure you are using the video id and NOT the url!
 
-Raised by `youtube-transcript-api` (1.2.4 read) as `InvalidVideoId`, a subclass of `CouldNotRetrieveTranscript`.
+Raised by `youtube-transcript-api` (1.2.6 read) as `InvalidVideoId`, a subclass of `CouldNotRetrieveTranscript`.
 
 **Status:** Raised a different error on 2026-11-30 (latest attempt 2026-12-21 was blocked)
 

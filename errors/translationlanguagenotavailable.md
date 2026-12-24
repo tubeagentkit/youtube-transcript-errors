@@ -2,7 +2,7 @@
 
 > The requested translation language is not available
 
-Raised by `youtube-transcript-api` (1.2.4 read) as `TranslationLanguageNotAvailable`, a subclass of `CouldNotRetrieveTranscript`.
+Raised by `youtube-transcript-api` (1.2.6 read) as `TranslationLanguageNotAvailable`, a subclass of `CouldNotRetrieveTranscript`.
 
 **Status:** Raised a different error on 2026-11-30 (latest attempt 2026-12-21 was blocked)
 
@@ -26,6 +26,7 @@ track.translate("xx").fetch()
 
 ## What to do
 
+- If the language is available but the request raises `IpBlocked`, see [IpBlocked](ipblocked.md): YouTube often refuses translated captions.
 - Read `transcript.translation_languages` for the codes the track supports.
 - The set of languages YouTube offers can differ between videos and over time, so do not hard-code it.
 

@@ -2,7 +2,7 @@
 
 > The requested video cannot be retrieved without a PO Token. If this happens, please open a GitHub issue!
 
-Raised by `youtube-transcript-api` (1.2.4 read) as `PoTokenRequired`, a subclass of `CouldNotRetrieveTranscript`.
+Raised by `youtube-transcript-api` (1.2.6 read) as `PoTokenRequired`, a subclass of `CouldNotRetrieveTranscript`.
 
 **Status:** Not reproduced yet
 

@@ -2,7 +2,7 @@
 
 > Failed to automatically give consent to saving cookies
 
-Raised by `youtube-transcript-api` (1.2.4 read) as `FailedToCreateConsentCookie`, a subclass of `CouldNotRetrieveTranscript`.
+Raised by `youtube-transcript-api` (1.2.6 read) as `FailedToCreateConsentCookie`, a subclass of `CouldNotRetrieveTranscript`.
 
 **Status:** Not reproduced yet
 

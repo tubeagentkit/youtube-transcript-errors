@@ -2,21 +2,21 @@
 
 > (no message defined)
 
-Raised by `youtube-transcript-api` (1.2.4 read) as `CookieError`, a subclass of `YouTubeTranscriptApiException`.
+Raised by `youtube-transcript-api` (1.2.6 read) as `CookieError`, a subclass of `YouTubeTranscriptApiException`.
 
 **Status:** Cannot be triggered in this version (never raised in the source)
 
 ## What it means
 
-Left over from the cookie-based authentication of the 0.x versions. In 1.2.4 the AgeRestricted message says cookie authentication is temporarily unsupported.
+Left over from the cookie-based authentication of the 0.x versions. In 1.2.6 the AgeRestricted message says cookie authentication is temporarily unsupported.
 
 ## What triggers it
 
-Defined in `_errors.py` but never raised anywhere in the 14 source files of version 1.2.4. (read from the library source)
+Defined in `_errors.py` but never raised anywhere in the source of version 1.2.6. (read from the library source)
 
 ## Reproduce
 
-Cannot be triggered in 1.2.4.
+Cannot be triggered in 1.2.6.
 
 ## What to do
 

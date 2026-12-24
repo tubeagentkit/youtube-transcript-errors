@@ -2,14 +2,14 @@
 
 What each error from a YouTube transcript library means, what triggers it, how to reproduce it, and what to do about it. Each page is named after the exact error string, so you can search for it.
 
-Covered so far: every error class in [youtube-transcript-api](https://github.com/jdepoix/youtube-transcript-api) 1.2.4 (17 concrete error classes: 14 that can be raised and 3 legacy cookie classes that never are, plus two base classes). What yt-dlp prints is added where it was observed. Other tools are welcome by pull request.
+Covered so far: every error class in [youtube-transcript-api](https://github.com/jdepoix/youtube-transcript-api) 1.2.6 (17 concrete error classes: 14 that can be raised and 3 legacy cookie classes that never are, plus two base classes). What yt-dlp prints is added where it was observed. Other tools are welcome by pull request.
 
 ## Errors
 
 <!-- errors-table:start -->
 | Error | Base class | Status | Page |
 |---|---|---|---|
-| `IpBlocked` | `RequestBlocked` | Reproduced on 2026-12-21 | [IpBlocked](errors/ipblocked.md) |
+| `IpBlocked` | `RequestBlocked` | Reproduced on 2026-12-24 | [IpBlocked](errors/ipblocked.md) |
 | `RequestBlocked` | `CouldNotRetrieveTranscript` | Reproduced on 2026-12-14 | [RequestBlocked](errors/requestblocked.md) |
 | `TranscriptsDisabled` | `CouldNotRetrieveTranscript` | Raised a different error on 2026-11-30 (latest attempt 2026-12-21 was blocked) | [TranscriptsDisabled](errors/transcriptsdisabled.md) |
 | `NoTranscriptFound` | `CouldNotRetrieveTranscript` | Raised a different error on 2026-11-30 (latest attempt 2026-12-21 was blocked) | [NoTranscriptFound](errors/notranscriptfound.md) |
@@ -32,7 +32,7 @@ Covered so far: every error class in [youtube-transcript-api](https://github.com
 
 ## When YouTube blocks your requests
 
-The most common failures (`IpBlocked`, `RequestBlocked`) say something about the network the request came from, not about the video. In rough order of effort:
+The most common failures (`IpBlocked`, `RequestBlocked`) say something about the network the request came from, not about the video. One exception: if only `translate()` fails, YouTube is refusing the translated captions, see [IpBlocked](errors/ipblocked.md). In rough order of effort:
 
 1. Wait and retry later with a back-off instead of a tight loop. How long a block lasts varies: on one home IP we saw a block lift after roughly 25 minutes and return soon after requests resumed at about ten a minute, so slow down well below that.
 2. Run from a different network. A home or office connection is treated differently from a cloud server.

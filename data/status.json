@@ -287,6 +287,13 @@
   "IpBlocked": {
     "runs": [
       {
+        "date": "2026-12-24",
+        "env": "home network, India (residential)",
+        "lib_version": "1.2.6",
+        "result": "reproduced",
+        "observed": "translate(\"es\").fetch() raised IpBlocked 6 times out of 6 on two videos (gQmPD4I62rU, arj7oStGLkU), while the original captions downloaded before and after. One more try after a 60 second wait also failed. After about 30 caption requests in 45 minutes the original captions raised IpBlocked too."
+      },
+      {
         "date": "2026-12-21",
         "env": "GitHub Actions runner (ubuntu-latest, hosted cloud IP)",
         "lib_version": "1.2.6",

@@ -2,7 +2,7 @@
 
 > The data required to fetch the transcript is not parsable. This should not happen, please open an issue (make sure to include the video ID)!
 
-Raised by `youtube-transcript-api` (1.2.4 read) as `YouTubeDataUnparsable`, a subclass of `CouldNotRetrieveTranscript`.
+Raised by `youtube-transcript-api` (1.2.6 read) as `YouTubeDataUnparsable`, a subclass of `CouldNotRetrieveTranscript`.
 
 **Status:** Not reproduced yet
 
