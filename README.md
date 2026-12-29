@@ -123,6 +123,8 @@ In [youtube-transcript](https://www.npmjs.com/package/youtube-transcript) 1.3.1 
 
 So open the video in a browser before you record it as "no captions". If captions show there, your server is blocked, and the steps under [When YouTube blocks your requests](#when-youtube-blocks-your-requests) apply.
 
+**A package that tells the two apart:** [youtube-transcript-plus](https://github.com/ericmmartin/youtube-transcript-plus) 2.0.6 (24 December 2026) reports the "not a bot" page and HTTP 429 as `YoutubeTranscriptTooManyRequestError`, keeps `YoutubeTranscriptDisabledError` for videos without captions, and raises an error for an empty caption file. We checked the same cases with simulated answers. The "not a bot" part is [our pull request](https://github.com/ericmmartin/youtube-transcript-plus/pull/61). It still sends requests from your own address, so it can be blocked just the same.
+
 **Timestamps can change unit.** `offset` and `duration` are in milliseconds when YouTube sends captions in its newer format (`<p t="1500" d="2000">`), and in seconds when it sends the older one (`<text start="1.5" dur="2">`). The package does not say which one you got, and 1.2.1 always gave seconds, so an upgrade can change your numbers. We [reported it with a test and a workaround](https://github.com/Kakulukian/youtube-transcript/issues/56).
 
 `node verify/youtube-transcript-npm.mjs` checks all of this without contacting YouTube. How to fix each case and keep the package: [youtube-transcript not working](https://getyoutubetranscript.com/blog/youtube-transcript-npm-not-working).
