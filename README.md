@@ -42,6 +42,48 @@ The most common failures (`IpBlocked`, `RequestBlocked`) say something about the
 6. Use a hosted transcript service, so the blocked IP is not yours. Several exist, for example Supadata, TranscriptAPI, youtube-transcript.io and GetYouTubeTranscript (run by the maintainers of this repository).
 7. YouTube's official Data API has a captions endpoint, but it needs OAuth with the `youtube.force-ssl` scope, and in practice works for captions on videos the authorised account can edit.
 
+## Errors your except clause can miss
+
+`except YouTubeTranscriptApiException` does not catch everything once a proxy is involved. Checked on 2026-12-30 with youtube-transcript-api 1.2.6:
+
+| Situation | What you get | Caught by `YouTubeTranscriptApiException` |
+|---|---|---|
+| Blocked (HTTP 429), no proxy or `GenericProxyConfig` | `IpBlocked` | Yes |
+| Blocked (HTTP 429), `WebshareProxyConfig` | `requests.exceptions.RetryError`: `too many 429 error responses`, after 11 requests | **No** ([issue 647](https://github.com/jdepoix/youtube-transcript-api/issues/647)) |
+| The proxy is down or refuses the connection | `requests.exceptions.ProxyError` | **No** |
+| `HTTPS_PROXY` is set on the machine | No error: requests go through that proxy, not the one you configured | Nothing to catch ([issue 646](https://github.com/jdepoix/youtube-transcript-api/issues/646)) |
+
+So catch the `requests` errors too, and keep "blocked" apart from "this video has no transcript":
+
+```python
+from requests.exceptions import ProxyError, RetryError
+from youtube_transcript_api import RequestBlocked, YouTubeTranscriptApiException
+
+try:
+    transcript = ytt_api.fetch(video_id)
+except (RequestBlocked, RetryError):
+    ...  # YouTube refused this address (IpBlocked is a RequestBlocked). Retry later, not in a loop.
+except ProxyError:
+    ...  # The proxy failed. This says nothing about the video.
+except YouTubeTranscriptApiException:
+    ...  # Something else, often the video itself: no captions, removed, private, age-restricted.
+```
+
+`WebshareProxyConfig(..., retries_when_blocked=0)` brings `IpBlocked` back, but turns the retries off.
+
+If your configured proxy seems to be ignored, look for `HTTPS_PROXY` in the environment. Unset it, or pass a session that does not read the environment (it then also ignores `NO_PROXY`, `.netrc` and `REQUESTS_CA_BUNDLE`):
+
+```python
+import requests
+from youtube_transcript_api import YouTubeTranscriptApi
+
+session = requests.Session()
+session.trust_env = False
+ytt_api = YouTubeTranscriptApi(proxy_config=proxy_config, http_client=session)
+```
+
+`python verify/outside_errors.py` checks all of this without contacting YouTube.
+
 ## How the repros are verified
 
 `verify/verify.py` runs the automated repros one at a time, pausing between requests, and stops at the first IP block instead of retrying. It records the date, the network ("home network, India", "GitHub Actions runner") and the library version in `data/status.json`. A GitHub Actions workflow runs it weekly. The status in the table above is the latest run in which YouTube answered normally. Results from a cloud runner are often blocked; that is a result too, and it is recorded as such, not hidden.
