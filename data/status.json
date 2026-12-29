@@ -329,6 +329,13 @@
   "IpBlocked": {
     "runs": [
       {
+        "date": "2026-12-29",
+        "env": "home network, India (residential)",
+        "lib_version": "1.2.6",
+        "result": "reproduced",
+        "observed": "translate().fetch() raised IpBlocked 8 times out of 8 on seven videos (es, de, fr, hi, pt, ja), with manual and with automatic captions, while the original captions downloaded 9 times out of 9 in alternating requests. Asking for the translation first made no difference. An eighth video (jNQXAC9IVRw) raised NotTranslatable."
+      },
+      {
         "date": "2026-12-24",
         "env": "home network, India (residential)",
         "lib_version": "1.2.6",

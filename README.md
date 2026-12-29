@@ -9,7 +9,7 @@ Covered so far: every error class in [youtube-transcript-api](https://github.com
 <!-- errors-table:start -->
 | Error | Base class | Status | Page |
 |---|---|---|---|
-| `IpBlocked` | `RequestBlocked` | Reproduced on 2026-12-24 | [IpBlocked](errors/ipblocked.md) |
+| `IpBlocked` | `RequestBlocked` | Reproduced on 2026-12-29 | [IpBlocked](errors/ipblocked.md) |
 | `RequestBlocked` | `CouldNotRetrieveTranscript` | Reproduced on 2026-12-14 | [RequestBlocked](errors/requestblocked.md) |
 | `TranscriptsDisabled` | `CouldNotRetrieveTranscript` | Reproduced on 2026-12-29 | [TranscriptsDisabled](errors/transcriptsdisabled.md) |
 | `NoTranscriptFound` | `CouldNotRetrieveTranscript` | Reproduced on 2026-12-29 | [NoTranscriptFound](errors/notranscriptfound.md) |

@@ -6,7 +6,7 @@ The library's message goes on to list the usual causes: too many requests from t
 
 Raised by `youtube-transcript-api` (1.2.6 read) as `IpBlocked`, a subclass of `RequestBlocked`.
 
-**Status:** Reproduced on 2026-12-24
+**Status:** Reproduced on 2026-12-29
 
 ## What it means
 
@@ -66,6 +66,7 @@ No fixed video reproduces it. It depends on the network the request comes from: 
 
 | Date | Environment | Library | Result | What was observed |
 |---|---|---|---|---|
+| 2026-12-29 | home network, India (residential) | 1.2.6 | Reproduced | translate().fetch() raised IpBlocked 8 times out of 8 on seven videos (es, de, fr, hi, pt, ja), with manual and with automatic captions, while the original captions downloaded 9 times out of 9 in alternating requests. Asking for the translation first made no difference. An eighth video (jNQXAC9IVRw) raised NotTranslatable. |
 | 2026-12-24 | home network, India (residential) | 1.2.6 | Reproduced | translate("es").fetch() raised IpBlocked 6 times out of 6 on two videos (gQmPD4I62rU, arj7oStGLkU), while the original captions downloaded before and after. One more try after a 60 second wait also failed. After about 30 caption requests in 45 minutes the original captions raised IpBlocked too. |
 | 2026-12-21 | GitHub Actions runner (ubuntu-latest, hosted cloud IP) | 1.2.6 | Reproduced | raised while trying the TranscriptsDisabled repro |
 | 2026-10-17 | home network, India (residential) | 1.2.4 | Reproduced | IpBlocked raised for two videos after many test requests from the same IP that day. yt-dlp fetched subtitles from that IP a few minutes later, and the library worked again after roughly 25 minutes. |
