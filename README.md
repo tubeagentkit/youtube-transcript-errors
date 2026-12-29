@@ -124,7 +124,7 @@ In [youtube-transcript](https://www.npmjs.com/package/youtube-transcript) 1.3.1 
 
 So open the video in a browser before you record it as "no captions". If captions show there, your server is blocked, and the steps under [When YouTube blocks your requests](#when-youtube-blocks-your-requests) apply.
 
-**Shorts and live links:** version 1.3.1 reads the ID from `watch`, `youtu.be` and `embed` links only ([open report](https://github.com/Kakulukian/youtube-transcript/issues/53), [proposed fix](https://github.com/Kakulukian/youtube-transcript/pull/26)). Pass the ID yourself:
+**Shorts and live links:** version 1.3.1 reads the ID from `watch`, `youtu.be`, `embed` and `/v/` links only ([open report](https://github.com/Kakulukian/youtube-transcript/issues/53), [proposed fix](https://github.com/Kakulukian/youtube-transcript/pull/26)). Pass the ID yourself:
 
 ```js
 const videoId = url.match(/\/(?:shorts|live)\/([\w-]{11})/)?.[1] ?? url;
