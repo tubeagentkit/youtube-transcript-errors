@@ -47,6 +47,15 @@ for (const [name, answers, error, message] of cases) {
     assert.ok(result.message.endsWith(message), `${name}: ${result.message}`);
 }
 
+for (const link of [`https://www.youtube.com/shorts/${ID}`, `https://www.youtube.com/live/${ID}`]) {
+    let requests = 0;
+    const fetch = async () => { requests += 1; return new Response(''); };
+    await assert.rejects(YoutubeTranscript.fetchTranscript(link, { fetch }), /Impossible to retrieve Youtube video ID/, link);
+    assert.equal(requests, 0, `${link}: refused before any request`);
+    const videoId = link.match(/\/(?:shorts|live)\/([\w-]{11})/)?.[1] ?? link;
+    assert.equal(videoId, ID, 'the README one-liner finds the ID');
+}
+
 const empty = await run({ watchPage: page(withCaptions()) });
 assert.deepEqual(empty.value, [], 'an empty caption file gives an empty array and no error');
 
