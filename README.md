@@ -2,7 +2,7 @@
 
 What each error from a YouTube transcript library means, what triggers it, how to reproduce it, and what to do about it. Each page is named after the exact error string, so you can search for it.
 
-Covered so far: every error class in [youtube-transcript-api](https://github.com/jdepoix/youtube-transcript-api) 1.2.6 (17 concrete error classes: 14 that can be raised and 3 legacy cookie classes that never are, plus two base classes). What yt-dlp prints is added where it was observed. Other tools are welcome by pull request.
+Covered so far: every error class in [youtube-transcript-api](https://github.com/jdepoix/youtube-transcript-api) 1.2.6 (17 concrete error classes: 14 that can be raised and 3 legacy cookie classes that never are, plus two base classes). What yt-dlp prints is added where it was observed, and the npm package youtube-transcript has [its own section](#javascript-youtube-transcript-on-npm). Other tools are welcome by pull request.
 
 ## Errors
 
@@ -107,6 +107,25 @@ transcript = YouTubeTranscriptApi().fetch(video_id, languages=["de", "en"]).to_r
 ```
 
 Versions 1.0.0 to 1.1.1 still have the old methods and print a `DeprecationWarning`. Staying on an old version is not a fix: YouTube changes, and only the current version is updated for it.
+
+## JavaScript: youtube-transcript on npm
+
+In [youtube-transcript](https://www.npmjs.com/package/youtube-transcript) 1.3.1 a block by YouTube can look like a problem with the video. Every message starts with `[YoutubeTranscript] 🚨`. Read from the source and reproduced with simulated answers on 2026-12-30:
+
+| Message | Error class | What can cause it |
+|---|---|---|
+| `Transcript is disabled on this video` | `YoutubeTranscriptDisabledError` | The video has no captions, **or YouTube sent its "confirm you're not a bot" page** |
+| `The video is no longer available` | `YoutubeTranscriptVideoUnavailableError` | The video is gone, **or YouTube answered HTTP 429** without a captcha form |
+| `No transcripts are available for this video` | `YoutubeTranscriptNotAvailableError` | The caption file could not be downloaded, **for example because of HTTP 429** |
+| `YouTube is receiving too many requests from this IP and now requires solving a captcha to continue` | `YoutubeTranscriptTooManyRequestError` | YouTube sent a captcha page: always a block |
+| `No transcripts are available in en this video (...). Available languages: de` | `YoutubeTranscriptNotAvailableLanguageError` | The video has captions, but not in the language you asked for |
+| No error, but an empty array `[]` | none | YouTube sent an empty caption file. Treat it as a failure |
+
+So open the video in a browser before you record it as "no captions". If captions show there, your server is blocked, and the steps under [When YouTube blocks your requests](#when-youtube-blocks-your-requests) apply.
+
+**Timestamps can change unit.** `offset` and `duration` are in milliseconds when YouTube sends captions in its newer format (`<p t="1500" d="2000">`), and in seconds when it sends the older one (`<text start="1.5" dur="2">`). The package does not say which one you got.
+
+`node verify/youtube-transcript-npm.mjs` checks all of this without contacting YouTube. How to fix each case and keep the package: [youtube-transcript not working](https://getyoutubetranscript.com/blog/youtube-transcript-npm-not-working).
 
 ## How the repros are verified
 
