@@ -119,9 +119,19 @@ In [youtube-transcript](https://www.npmjs.com/package/youtube-transcript) 1.3.1 
 | `No transcripts are available for this video` | `YoutubeTranscriptNotAvailableError` | The caption file could not be downloaded, **for example because of HTTP 429** |
 | `YouTube is receiving too many requests from this IP and now requires solving a captcha to continue` | `YoutubeTranscriptTooManyRequestError` | YouTube sent a captcha page: always a block |
 | `No transcripts are available in en this video (...). Available languages: de` | `YoutubeTranscriptNotAvailableLanguageError` | The video has captions, but not in the language you asked for |
+| `Impossible to retrieve Youtube video ID.` | `YoutubeTranscriptError` | The link is not in a form the package knows, **for example a Shorts or live link**. Nothing was sent to YouTube |
 | No error, but an empty array `[]` | none | YouTube sent an empty caption file. Treat it as a failure |
 
 So open the video in a browser before you record it as "no captions". If captions show there, your server is blocked, and the steps under [When YouTube blocks your requests](#when-youtube-blocks-your-requests) apply.
+
+**Shorts and live links:** version 1.3.1 reads the ID from `watch`, `youtu.be` and `embed` links only ([open report](https://github.com/Kakulukian/youtube-transcript/issues/53), [proposed fix](https://github.com/Kakulukian/youtube-transcript/pull/26)). Pass the ID yourself:
+
+```js
+const videoId = url.match(/\/(?:shorts|live)\/([\w-]{11})/)?.[1] ?? url;
+const lines = await YoutubeTranscript.fetchTranscript(videoId);
+```
+
+youtube-transcript-plus 2.0.6 accepts Shorts links as they are.
 
 **A package that tells the two apart:** [youtube-transcript-plus](https://github.com/ericmmartin/youtube-transcript-plus) 2.0.6 (24 December 2026) reports the "not a bot" page and HTTP 429 as `YoutubeTranscriptTooManyRequestError`, keeps `YoutubeTranscriptDisabledError` for videos without captions, and raises an error for an empty caption file. We checked the same cases with simulated answers. The "not a bot" part is [our pull request](https://github.com/ericmmartin/youtube-transcript-plus/pull/61). It still sends requests from your own address, so it can be blocked just the same.
 
