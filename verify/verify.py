@@ -21,6 +21,7 @@ from youtube_transcript_api import _errors as errors
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 STATUS_PATH = ROOT / "data" / "status.json"
 PAUSE_SECONDS = 6
+MAX_RUNS = 20
 
 # Keep these in step with the `repro.code` blocks in data/errors.yaml.
 CASES = {
@@ -38,7 +39,12 @@ CASES = {
 def record(status: dict, name: str, run: dict) -> None:
     runs = status.setdefault(name, {"runs": []})["runs"]
     runs.insert(0, run)
-    del runs[20:]
+    # Weekly blocked runs must not push out the last run that proved the repro.
+    proof = next((r for r in runs if r["result"] == "reproduced"), None)
+    dropped = runs[MAX_RUNS:]
+    del runs[MAX_RUNS:]
+    if any(r is proof for r in dropped):
+        runs[-1] = proof
 
 
 def main() -> int:
@@ -54,6 +60,7 @@ def main() -> int:
     }
     api = YouTubeTranscriptApi()
     stopped_by = None
+    request_failed_recorded = False
     for name, call in CASES.items():
         if stopped_by:
             record(status, name, {**base, "result": "blocked", "observed": f"not attempted, {stopped_by} was raised earlier in this run"})
@@ -69,6 +76,13 @@ def main() -> int:
                 run = {**base, "result": "blocked", "observed": f"{got} raised instead"}
                 record(status, got, {**base, "result": "reproduced", "observed": f"raised while trying the {name} repro"})
                 stopped_by = got
+            elif isinstance(exc, errors.YouTubeRequestFailed) and name != got:
+                # YouTube refused the request itself, so this says nothing about the video.
+                reason = exc.reason.split(" for url")[0]
+                run = {**base, "result": "blocked", "observed": f"{got} raised instead ({reason})"}
+                if not request_failed_recorded:
+                    record(status, got, {**base, "result": "reproduced", "observed": f"raised while trying the {name} repro ({reason})"})
+                    request_failed_recorded = True
             else:
                 run = {**base, "result": "different", "observed": f"{got} raised instead"}
         record(status, name, run)

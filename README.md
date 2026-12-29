@@ -11,16 +11,16 @@ Covered so far: every error class in [youtube-transcript-api](https://github.com
 |---|---|---|---|
 | `IpBlocked` | `RequestBlocked` | Reproduced on 2026-12-24 | [IpBlocked](errors/ipblocked.md) |
 | `RequestBlocked` | `CouldNotRetrieveTranscript` | Reproduced on 2026-12-14 | [RequestBlocked](errors/requestblocked.md) |
-| `TranscriptsDisabled` | `CouldNotRetrieveTranscript` | Raised a different error on 2026-12-28 | [TranscriptsDisabled](errors/transcriptsdisabled.md) |
-| `NoTranscriptFound` | `CouldNotRetrieveTranscript` | Raised a different error on 2026-12-28 | [NoTranscriptFound](errors/notranscriptfound.md) |
-| `NotTranslatable` | `CouldNotRetrieveTranscript` | Raised a different error on 2026-12-28 | [NotTranslatable](errors/nottranslatable.md) |
-| `TranslationLanguageNotAvailable` | `CouldNotRetrieveTranscript` | Raised a different error on 2026-12-28 | [TranslationLanguageNotAvailable](errors/translationlanguagenotavailable.md) |
-| `AgeRestricted` | `CouldNotRetrieveTranscript` | Raised a different error on 2026-12-28 | [AgeRestricted](errors/agerestricted.md) |
+| `TranscriptsDisabled` | `CouldNotRetrieveTranscript` | Reproduced on 2026-12-29 | [TranscriptsDisabled](errors/transcriptsdisabled.md) |
+| `NoTranscriptFound` | `CouldNotRetrieveTranscript` | Reproduced on 2026-12-29 | [NoTranscriptFound](errors/notranscriptfound.md) |
+| `NotTranslatable` | `CouldNotRetrieveTranscript` | Reproduced on 2026-12-29 | [NotTranslatable](errors/nottranslatable.md) |
+| `TranslationLanguageNotAvailable` | `CouldNotRetrieveTranscript` | Reproduced on 2026-12-29 | [TranslationLanguageNotAvailable](errors/translationlanguagenotavailable.md) |
+| `AgeRestricted` | `CouldNotRetrieveTranscript` | Reproduced on 2026-12-29 | [AgeRestricted](errors/agerestricted.md) |
 | `PoTokenRequired` | `CouldNotRetrieveTranscript` | Not reproduced yet | [PoTokenRequired](errors/potokenrequired.md) |
-| `VideoUnavailable` | `CouldNotRetrieveTranscript` | Raised a different error on 2026-12-28 | [VideoUnavailable](errors/videounavailable.md) |
-| `InvalidVideoId` | `CouldNotRetrieveTranscript` | Raised a different error on 2026-12-28 | [InvalidVideoId](errors/invalidvideoid.md) |
-| `VideoUnplayable` | `CouldNotRetrieveTranscript` | Raised a different error on 2026-12-28 | [VideoUnplayable](errors/videounplayable.md) |
-| `YouTubeRequestFailed` | `CouldNotRetrieveTranscript` | Not reproduced yet | [YouTubeRequestFailed](errors/youtuberequestfailed.md) |
+| `VideoUnavailable` | `CouldNotRetrieveTranscript` | Reproduced on 2026-12-29 | [VideoUnavailable](errors/videounavailable.md) |
+| `InvalidVideoId` | `CouldNotRetrieveTranscript` | Reproduced on 2026-12-29 | [InvalidVideoId](errors/invalidvideoid.md) |
+| `VideoUnplayable` | `CouldNotRetrieveTranscript` | Reproduced on 2026-12-29 | [VideoUnplayable](errors/videounplayable.md) |
+| `YouTubeRequestFailed` | `CouldNotRetrieveTranscript` | Reproduced on 2026-12-28 | [YouTubeRequestFailed](errors/youtuberequestfailed.md) |
 | `YouTubeDataUnparsable` | `CouldNotRetrieveTranscript` | Not reproduced yet | [YouTubeDataUnparsable](errors/youtubedataunparsable.md) |
 | `FailedToCreateConsentCookie` | `CouldNotRetrieveTranscript` | Not reproduced yet | [FailedToCreateConsentCookie](errors/failedtocreateconsentcookie.md) |
 | `CookieError` | `YouTubeTranscriptApiException` | Cannot be triggered in this version (never raised in the source) | [CookieError](errors/cookieerror.md) |
@@ -44,7 +44,7 @@ The most common failures (`IpBlocked`, `RequestBlocked`) say something about the
 
 ## How the repros are verified
 
-`verify/verify.py` runs the automated repros one at a time, pausing between requests, and stops at the first IP block instead of retrying. It records the date, the network ("home network, India", "GitHub Actions runner") and the library version in `data/status.json`. A GitHub Actions workflow runs it weekly. Results from a cloud runner are often blocked; that is a result too, and it is recorded as such, not hidden.
+`verify/verify.py` runs the automated repros one at a time, pausing between requests, and stops at the first IP block instead of retrying. It records the date, the network ("home network, India", "GitHub Actions runner") and the library version in `data/status.json`. A GitHub Actions workflow runs it weekly. The status in the table above is the latest run in which YouTube answered normally. Results from a cloud runner are often blocked; that is a result too, and it is recorded as such, not hidden.
 
 Pages and this table are generated from `data/errors.yaml` and `data/status.json` by `python scripts/build.py`. Edit those two files, not the generated pages. A check on every pull request fails if the pages are out of sync.
 

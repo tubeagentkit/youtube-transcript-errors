@@ -17,10 +17,11 @@ STATUS = json.loads(STATUS_PATH.read_text(encoding="utf-8")) if STATUS_PATH.exis
 
 TABLE_START = "<!-- errors-table:start -->"
 TABLE_END = "<!-- errors-table:end -->"
+INCONCLUSIVE = "Inconclusive (request blocked or refused)"
 RESULT_LABEL = {
     "reproduced": "Reproduced",
     "different": "Raised a different error",
-    "blocked": "Inconclusive (network blocked)",
+    "blocked": INCONCLUSIVE,
     "not_run": "Not run",
 }
 FOOTER = (
@@ -41,10 +42,10 @@ def status_line(name: str, err: dict) -> str:
         return "Cannot be triggered in this version (never raised in the source)"
     conclusive = next((r for r in runs if r["result"] in ("reproduced", "different")), None)
     if not conclusive:
-        return "Inconclusive (network blocked)" if runs else "Not reproduced yet"
+        return INCONCLUSIVE if runs else "Not reproduced yet"
     line = f"{RESULT_LABEL[conclusive['result']]} on {conclusive['date']}"
     if runs[0] is not conclusive and runs[0]["result"] == "blocked":
-        line += f" (latest attempt {runs[0]['date']} was blocked)"
+        line += f" (latest attempt {runs[0]['date']} was inconclusive)"
     return line
 
 

@@ -4,7 +4,7 @@
 
 Raised by `youtube-transcript-api` (1.2.6 read) as `TranscriptsDisabled`, a subclass of `CouldNotRetrieveTranscript`.
 
-**Status:** Raised a different error on 2026-12-28
+**Status:** Reproduced on 2026-12-29
 
 ## What it means
 
@@ -46,18 +46,19 @@ Note: yt-dlp reports a different error for the same ID (see below), so the two t
 
 | Date | Environment | Library | Result | What was observed |
 |---|---|---|---|---|
-| 2026-12-28 | GitHub Actions runner (ubuntu-latest, hosted cloud IP) | 1.2.6 | Raised a different error | YouTubeRequestFailed raised instead |
-| 2026-12-21 | GitHub Actions runner (ubuntu-latest, hosted cloud IP) | 1.2.6 | Inconclusive (network blocked) | IpBlocked raised instead |
-| 2026-12-14 | GitHub Actions runner (ubuntu-latest, hosted cloud IP) | 1.2.6 | Inconclusive (network blocked) | RequestBlocked raised instead |
-| 2026-12-07 | GitHub Actions runner (ubuntu-latest, hosted cloud IP) | 1.2.6 | Inconclusive (network blocked) | RequestBlocked raised instead |
-| 2026-11-30 | GitHub Actions runner (ubuntu-latest, hosted cloud IP) | 1.2.5 | Raised a different error | YouTubeRequestFailed raised instead |
-| 2026-11-23 | GitHub Actions runner (ubuntu-latest, hosted cloud IP) | 1.2.5 | Inconclusive (network blocked) | RequestBlocked raised instead |
-| 2026-11-16 | GitHub Actions runner (ubuntu-latest, hosted cloud IP) | 1.2.5 | Inconclusive (network blocked) | RequestBlocked raised instead |
-| 2026-11-09 | GitHub Actions runner (ubuntu-latest, hosted cloud IP) | 1.2.5 | Inconclusive (network blocked) | RequestBlocked raised instead |
-| 2026-11-02 | GitHub Actions runner (ubuntu-latest, hosted cloud IP) | 1.2.4 | Inconclusive (network blocked) | RequestBlocked raised instead |
-| 2026-10-26 | GitHub Actions runner (ubuntu-latest, hosted cloud IP) | 1.2.4 | Inconclusive (network blocked) | RequestBlocked raised instead |
-| 2026-10-19 | GitHub Actions runner (ubuntu-latest, hosted cloud IP) | 1.2.4 | Inconclusive (network blocked) | RequestBlocked raised instead |
-| 2026-10-17 | GitHub Actions runner (ubuntu-latest, hosted cloud IP) | 1.2.4 | Inconclusive (network blocked) | RequestBlocked raised instead |
+| 2026-12-29 | home network, India (residential) | 1.2.6 | Reproduced | TranscriptsDisabled raised |
+| 2026-12-28 | GitHub Actions runner (ubuntu-latest, hosted cloud IP) | 1.2.6 | Inconclusive (request blocked or refused) | YouTubeRequestFailed raised instead |
+| 2026-12-21 | GitHub Actions runner (ubuntu-latest, hosted cloud IP) | 1.2.6 | Inconclusive (request blocked or refused) | IpBlocked raised instead |
+| 2026-12-14 | GitHub Actions runner (ubuntu-latest, hosted cloud IP) | 1.2.6 | Inconclusive (request blocked or refused) | RequestBlocked raised instead |
+| 2026-12-07 | GitHub Actions runner (ubuntu-latest, hosted cloud IP) | 1.2.6 | Inconclusive (request blocked or refused) | RequestBlocked raised instead |
+| 2026-11-30 | GitHub Actions runner (ubuntu-latest, hosted cloud IP) | 1.2.5 | Inconclusive (request blocked or refused) | YouTubeRequestFailed raised instead |
+| 2026-11-23 | GitHub Actions runner (ubuntu-latest, hosted cloud IP) | 1.2.5 | Inconclusive (request blocked or refused) | RequestBlocked raised instead |
+| 2026-11-16 | GitHub Actions runner (ubuntu-latest, hosted cloud IP) | 1.2.5 | Inconclusive (request blocked or refused) | RequestBlocked raised instead |
+| 2026-11-09 | GitHub Actions runner (ubuntu-latest, hosted cloud IP) | 1.2.5 | Inconclusive (request blocked or refused) | RequestBlocked raised instead |
+| 2026-11-02 | GitHub Actions runner (ubuntu-latest, hosted cloud IP) | 1.2.4 | Inconclusive (request blocked or refused) | RequestBlocked raised instead |
+| 2026-10-26 | GitHub Actions runner (ubuntu-latest, hosted cloud IP) | 1.2.4 | Inconclusive (request blocked or refused) | RequestBlocked raised instead |
+| 2026-10-19 | GitHub Actions runner (ubuntu-latest, hosted cloud IP) | 1.2.4 | Inconclusive (request blocked or refused) | RequestBlocked raised instead |
+| 2026-10-17 | GitHub Actions runner (ubuntu-latest, hosted cloud IP) | 1.2.4 | Inconclusive (request blocked or refused) | RequestBlocked raised instead |
 | 2026-10-17 | home network, India (residential) | 1.2.4 | Reproduced | TranscriptsDisabled raised |
 | 2026-10-17 | home network, India (residential) | 1.2.4 | Reproduced | TranscriptsDisabled raised for video XqZsoesa55w. yt-dlp printed 'This video is not available' for the same ID. |
 

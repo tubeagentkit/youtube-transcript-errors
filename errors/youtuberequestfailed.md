@@ -4,7 +4,7 @@
 
 Raised by `youtube-transcript-api` (1.2.6 read) as `YouTubeRequestFailed`, a subclass of `CouldNotRetrieveTranscript`.
 
-**Status:** Not reproduced yet
+**Status:** Reproduced on 2026-12-28
 
 ## What it means
 
@@ -34,7 +34,10 @@ Nothing recorded yet. If you know what another tool prints for this situation, p
 
 ## Verification history
 
-No runs recorded yet. `verify/verify.py` records one when it can reproduce the error.
+| Date | Environment | Library | Result | What was observed |
+|---|---|---|---|---|
+| 2026-12-28 | GitHub Actions runner (ubuntu-latest, hosted cloud IP) | 1.2.6 | Reproduced | raised on every repro in this run (HTTP status not recorded) |
+| 2026-11-30 | GitHub Actions runner (ubuntu-latest, hosted cloud IP) | 1.2.5 | Reproduced | raised on every repro in this run (HTTP status not recorded) |
 
 ---
 

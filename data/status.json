@@ -2,10 +2,17 @@
   "TranscriptsDisabled": {
     "runs": [
       {
+        "date": "2026-12-29",
+        "env": "home network, India (residential)",
+        "lib_version": "1.2.6",
+        "result": "reproduced",
+        "observed": "TranscriptsDisabled raised"
+      },
+      {
         "date": "2026-12-28",
         "env": "GitHub Actions runner (ubuntu-latest, hosted cloud IP)",
         "lib_version": "1.2.6",
-        "result": "different",
+        "result": "blocked",
         "observed": "YouTubeRequestFailed raised instead"
       },
       {
@@ -33,7 +40,7 @@
         "date": "2026-11-30",
         "env": "GitHub Actions runner (ubuntu-latest, hosted cloud IP)",
         "lib_version": "1.2.5",
-        "result": "different",
+        "result": "blocked",
         "observed": "YouTubeRequestFailed raised instead"
       },
       {
@@ -104,10 +111,17 @@
   "VideoUnavailable": {
     "runs": [
       {
+        "date": "2026-12-29",
+        "env": "home network, India (residential)",
+        "lib_version": "1.2.6",
+        "result": "reproduced",
+        "observed": "VideoUnavailable raised"
+      },
+      {
         "date": "2026-12-28",
         "env": "GitHub Actions runner (ubuntu-latest, hosted cloud IP)",
         "lib_version": "1.2.6",
-        "result": "different",
+        "result": "blocked",
         "observed": "YouTubeRequestFailed raised instead"
       },
       {
@@ -135,7 +149,7 @@
         "date": "2026-11-30",
         "env": "GitHub Actions runner (ubuntu-latest, hosted cloud IP)",
         "lib_version": "1.2.5",
-        "result": "different",
+        "result": "blocked",
         "observed": "YouTubeRequestFailed raised instead"
       },
       {
@@ -206,10 +220,17 @@
   "VideoUnplayable": {
     "runs": [
       {
+        "date": "2026-12-29",
+        "env": "home network, India (residential)",
+        "lib_version": "1.2.6",
+        "result": "reproduced",
+        "observed": "VideoUnplayable raised"
+      },
+      {
         "date": "2026-12-28",
         "env": "GitHub Actions runner (ubuntu-latest, hosted cloud IP)",
         "lib_version": "1.2.6",
-        "result": "different",
+        "result": "blocked",
         "observed": "YouTubeRequestFailed raised instead"
       },
       {
@@ -237,7 +258,7 @@
         "date": "2026-11-30",
         "env": "GitHub Actions runner (ubuntu-latest, hosted cloud IP)",
         "lib_version": "1.2.5",
-        "result": "different",
+        "result": "blocked",
         "observed": "YouTubeRequestFailed raised instead"
       },
       {
@@ -333,10 +354,17 @@
   "InvalidVideoId": {
     "runs": [
       {
+        "date": "2026-12-29",
+        "env": "home network, India (residential)",
+        "lib_version": "1.2.6",
+        "result": "reproduced",
+        "observed": "InvalidVideoId raised"
+      },
+      {
         "date": "2026-12-28",
         "env": "GitHub Actions runner (ubuntu-latest, hosted cloud IP)",
         "lib_version": "1.2.6",
-        "result": "different",
+        "result": "blocked",
         "observed": "YouTubeRequestFailed raised instead"
       },
       {
@@ -364,7 +392,7 @@
         "date": "2026-11-30",
         "env": "GitHub Actions runner (ubuntu-latest, hosted cloud IP)",
         "lib_version": "1.2.5",
-        "result": "different",
+        "result": "blocked",
         "observed": "YouTubeRequestFailed raised instead"
       },
       {
@@ -428,10 +456,17 @@
   "NoTranscriptFound": {
     "runs": [
       {
+        "date": "2026-12-29",
+        "env": "home network, India (residential)",
+        "lib_version": "1.2.6",
+        "result": "reproduced",
+        "observed": "NoTranscriptFound raised"
+      },
+      {
         "date": "2026-12-28",
         "env": "GitHub Actions runner (ubuntu-latest, hosted cloud IP)",
         "lib_version": "1.2.6",
-        "result": "different",
+        "result": "blocked",
         "observed": "YouTubeRequestFailed raised instead"
       },
       {
@@ -459,7 +494,7 @@
         "date": "2026-11-30",
         "env": "GitHub Actions runner (ubuntu-latest, hosted cloud IP)",
         "lib_version": "1.2.5",
-        "result": "different",
+        "result": "blocked",
         "observed": "YouTubeRequestFailed raised instead"
       },
       {
@@ -523,10 +558,17 @@
   "NotTranslatable": {
     "runs": [
       {
+        "date": "2026-12-29",
+        "env": "home network, India (residential)",
+        "lib_version": "1.2.6",
+        "result": "reproduced",
+        "observed": "NotTranslatable raised"
+      },
+      {
         "date": "2026-12-28",
         "env": "GitHub Actions runner (ubuntu-latest, hosted cloud IP)",
         "lib_version": "1.2.6",
-        "result": "different",
+        "result": "blocked",
         "observed": "YouTubeRequestFailed raised instead"
       },
       {
@@ -554,7 +596,7 @@
         "date": "2026-11-30",
         "env": "GitHub Actions runner (ubuntu-latest, hosted cloud IP)",
         "lib_version": "1.2.5",
-        "result": "different",
+        "result": "blocked",
         "observed": "YouTubeRequestFailed raised instead"
       },
       {
@@ -618,10 +660,17 @@
   "TranslationLanguageNotAvailable": {
     "runs": [
       {
+        "date": "2026-12-29",
+        "env": "home network, India (residential)",
+        "lib_version": "1.2.6",
+        "result": "reproduced",
+        "observed": "TranslationLanguageNotAvailable raised"
+      },
+      {
         "date": "2026-12-28",
         "env": "GitHub Actions runner (ubuntu-latest, hosted cloud IP)",
         "lib_version": "1.2.6",
-        "result": "different",
+        "result": "blocked",
         "observed": "YouTubeRequestFailed raised instead"
       },
       {
@@ -649,7 +698,7 @@
         "date": "2026-11-30",
         "env": "GitHub Actions runner (ubuntu-latest, hosted cloud IP)",
         "lib_version": "1.2.5",
-        "result": "different",
+        "result": "blocked",
         "observed": "YouTubeRequestFailed raised instead"
       },
       {
@@ -713,10 +762,17 @@
   "AgeRestricted": {
     "runs": [
       {
+        "date": "2026-12-29",
+        "env": "home network, India (residential)",
+        "lib_version": "1.2.6",
+        "result": "reproduced",
+        "observed": "AgeRestricted raised"
+      },
+      {
         "date": "2026-12-28",
         "env": "GitHub Actions runner (ubuntu-latest, hosted cloud IP)",
         "lib_version": "1.2.6",
-        "result": "different",
+        "result": "blocked",
         "observed": "YouTubeRequestFailed raised instead"
       },
       {
@@ -744,7 +800,7 @@
         "date": "2026-11-30",
         "env": "GitHub Actions runner (ubuntu-latest, hosted cloud IP)",
         "lib_version": "1.2.5",
-        "result": "different",
+        "result": "blocked",
         "observed": "YouTubeRequestFailed raised instead"
       },
       {
@@ -869,6 +925,24 @@
         "lib_version": "1.2.4",
         "result": "reproduced",
         "observed": "raised while trying the TranscriptsDisabled repro"
+      }
+    ]
+  },
+  "YouTubeRequestFailed": {
+    "runs": [
+      {
+        "date": "2026-12-28",
+        "env": "GitHub Actions runner (ubuntu-latest, hosted cloud IP)",
+        "lib_version": "1.2.6",
+        "result": "reproduced",
+        "observed": "raised on every repro in this run (HTTP status not recorded)"
+      },
+      {
+        "date": "2026-11-30",
+        "env": "GitHub Actions runner (ubuntu-latest, hosted cloud IP)",
+        "lib_version": "1.2.5",
+        "result": "reproduced",
+        "observed": "raised on every repro in this run (HTTP status not recorded)"
       }
     ]
   }
