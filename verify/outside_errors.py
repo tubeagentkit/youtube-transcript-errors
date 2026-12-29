@@ -1,8 +1,9 @@
-"""Checks the "Errors your except clause can miss" section of the README. Contacts neither YouTube nor a real proxy.
+"""Checks the README sections "Errors your except clause can miss" and "Errors from code written for an older version". Contacts neither YouTube nor a real proxy.
 
 Run:  pip install youtube-transcript-api responses && python verify/outside_errors.py
 An assertion that fails means the library changed its behaviour: update the README.
 """
+import json
 import os
 from importlib.metadata import version
 from unittest.mock import patch
@@ -10,7 +11,14 @@ from unittest.mock import patch
 import requests
 import responses
 from requests.adapters import HTTPAdapter
-from youtube_transcript_api import IpBlocked, YouTubeTranscriptApi, YouTubeTranscriptApiException
+from youtube_transcript_api import (
+    FetchedTranscript,
+    FetchedTranscriptSnippet,
+    IpBlocked,
+    YouTubeTranscriptApi,
+    YouTubeTranscriptApiException,
+)
+from youtube_transcript_api.formatters import SRTFormatter
 from youtube_transcript_api.proxies import GenericProxyConfig, WebshareProxyConfig
 
 PROXY_VARIABLES = ("HTTPS_PROXY", "https_proxy", "ALL_PROXY", "all_proxy", "NO_PROXY", "no_proxy")
@@ -48,7 +56,28 @@ def proxy_used(http_client=None):
     return seen[0]
 
 
+def check_old_code():
+    """Every old call in the README table gives the error shown there, and every replacement works."""
+    transcript = FetchedTranscript([FetchedTranscriptSnippet("hello", 0.0, 1.5)], "abc", "English", "en", False)
+    old_calls = {
+        "type object 'YouTubeTranscriptApi' has no attribute 'get_transcript'": lambda: YouTubeTranscriptApi.get_transcript("abc"),
+        "type object 'YouTubeTranscriptApi' has no attribute 'list_transcripts'": lambda: YouTubeTranscriptApi.list_transcripts("abc"),
+        "missing 1 required positional argument: 'video_id'": lambda: YouTubeTranscriptApi.fetch("abc"),
+        "'FetchedTranscriptSnippet' object is not subscriptable": lambda: transcript[0]["text"],
+        "Object of type FetchedTranscript is not JSON serializable": lambda: json.dumps(transcript),
+        "'dict' object has no attribute 'start'": lambda: SRTFormatter().format_transcript(transcript.to_raw_data()),
+    }
+    for message, call in old_calls.items():
+        assert message in str(error_of(call)), message
+    assert callable(YouTubeTranscriptApi().fetch) and callable(YouTubeTranscriptApi().list)
+    assert transcript[0].text == "hello"
+    assert json.loads(json.dumps(transcript.to_raw_data())) == [{"text": "hello", "start": 0.0, "duration": 1.5}]
+    assert "00:00:00,000 --> 00:00:01,500" in SRTFormatter().format_transcript(transcript)
+
+
 def main():
+    check_old_code()
+
     for config in (None, GenericProxyConfig(https_url="http://proxy.invalid:1")):
         error, _ = error_when_blocked(config)
         assert isinstance(error, IpBlocked), error

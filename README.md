@@ -82,7 +82,31 @@ session.trust_env = False
 ytt_api = YouTubeTranscriptApi(proxy_config=proxy_config, http_client=session)
 ```
 
-`python verify/outside_errors.py` checks all of this without contacting YouTube.
+`python verify/outside_errors.py` checks this section and the next one without contacting YouTube.
+
+## Errors from code written for an older version
+
+Version 1.2.0 removed `get_transcript()`, `get_transcripts()` and `list_transcripts()`. Many older tutorials and scripts still use them. Fixing the first error often leads to the next one. Checked on 2026-12-30 with youtube-transcript-api 1.2.6:
+
+| Error | Old code | Now |
+|---|---|---|
+| `AttributeError: type object 'YouTubeTranscriptApi' has no attribute 'get_transcript'` | `YouTubeTranscriptApi.get_transcript(video_id)` | `YouTubeTranscriptApi().fetch(video_id)` |
+| `AttributeError: type object 'YouTubeTranscriptApi' has no attribute 'list_transcripts'` | `YouTubeTranscriptApi.list_transcripts(video_id)` | `YouTubeTranscriptApi().list(video_id)` |
+| `TypeError: YouTubeTranscriptApi.fetch() missing 1 required positional argument: 'video_id'` | `YouTubeTranscriptApi.fetch(video_id)` | Add the brackets: `YouTubeTranscriptApi().fetch(video_id)` |
+| `TypeError: 'FetchedTranscriptSnippet' object is not subscriptable` | `snippet["text"]` | `snippet.text` (also `.start` and `.duration`) |
+| `TypeError: Object of type FetchedTranscript is not JSON serializable` | `json.dumps(transcript)` | `json.dumps(transcript.to_raw_data())` |
+| `AttributeError: 'dict' object has no attribute 'start'` | `SRTFormatter().format_transcript(transcript.to_raw_data())` | Pass the transcript itself: `SRTFormatter().format_transcript(transcript)` |
+
+The smallest change that keeps the rest of an old script working, because `to_raw_data()` returns the old list of dictionaries:
+
+```python
+from youtube_transcript_api import YouTubeTranscriptApi
+
+# before: transcript = YouTubeTranscriptApi.get_transcript(video_id, languages=["de", "en"])
+transcript = YouTubeTranscriptApi().fetch(video_id, languages=["de", "en"]).to_raw_data()
+```
+
+Versions 1.0.0 to 1.1.1 still have the old methods and print a `DeprecationWarning`. Staying on an old version is not a fix: YouTube changes, and only the current version is updated for it.
 
 ## How the repros are verified
 
