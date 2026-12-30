@@ -42,6 +42,17 @@ The most common failures (`IpBlocked`, `RequestBlocked`) say something about the
 6. Use a hosted transcript service, so the blocked IP is not yours. Several exist, for example Supadata, TranscriptAPI, youtube-transcript.io and GetYouTubeTranscript (run by the maintainers of this repository).
 7. YouTube's official Data API has a captions endpoint, but it needs OAuth with the `youtube.force-ssl` scope, and in practice works for captions on videos the authorised account can edit.
 
+### Why does it work on my computer but not on AWS Lambda, Render or Vercel?
+
+Usually because of the address your code runs from, not the code. The youtube-transcript-api documentation says YouTube blocks most IP addresses known to belong to cloud providers, and these hosts send requests from cloud addresses. In a [54-video benchmark](https://getyoutubetranscript.com/blog/youtube-transcript-benchmark-home-vs-cloud) (October 2026, one home connection and one GitHub-hosted runner):
+
+| Tool | Home connection, 44 videos with captions | Cloud server |
+|---|---|---|
+| youtube-transcript-api | 44 | `RequestBlocked` on each of the first 5 attempts, then stopped |
+| yt-dlp | 39 | "Sign in to confirm you're not a bot" check on each of the first 5 attempts, then stopped |
+
+The block is on the address, so changing your code does not lift it. Options 2, 3 and 6 above work around it.
+
 ## Errors your except clause can miss
 
 `except YouTubeTranscriptApiException` does not catch everything once a proxy is involved. Checked on 2026-12-30 with youtube-transcript-api 1.2.6:
