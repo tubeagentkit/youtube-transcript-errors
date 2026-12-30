@@ -6,7 +6,7 @@ The library's message goes on to list the usual causes: too many requests from t
 
 Raised by `youtube-transcript-api` (1.2.6 read) as `IpBlocked`, a subclass of `RequestBlocked`.
 
-**Status:** Reproduced on 2026-12-29
+**Status:** Reproduced on 2026-12-31
 
 ## What it means
 
@@ -43,7 +43,7 @@ No fixed video reproduces it. It depends on the network the request comes from: 
 ## What to do
 
 - If only `translate()` fails, keep the original captions and translate the text with another tool. Changing network may not help.
-- Stop and wait. How long a block lasts varies. On one home IP (2026-10-17) it lifted after roughly 25 minutes and came back soon after requests resumed at about ten a minute, so back off and slow down instead of retrying in a loop.
+- Stop and wait. How long a block lasts varies. On one home IP it lifted after roughly 25 minutes (2026-10-17) and came back soon after requests resumed at about ten a minute. On the same IP a later block, after 32 caption requests at once, lasted between 23.5 and 26 hours (2026-12-29 to 12-31). [Another project](https://github.com/niftymonkey/brief/issues/148) saw about 11 minutes, and [one that downloads subtitles with yt-dlp](https://github.com/ulyss-1/simple_video_summariser/issues/416) saw days. Back off, check with a single request now and then, and slow down instead of retrying in a loop.
 - Run the code from a different network, for example a home or office connection instead of a cloud server.
 - Send the requests through a proxy provider. The library supports proxy configuration.
 - With `WebshareProxyConfig`, also catch `requests.exceptions.RetryError`: a block then arrives as that error, not as IpBlocked (see "Errors your except clause can miss" in the README).
@@ -67,6 +67,7 @@ No fixed video reproduces it. It depends on the network the request comes from: 
 
 | Date | Environment | Library | Result | What was observed |
 |---|---|---|---|---|
+| 2026-12-31 | home network, India (residential) | 1.2.6 | Reproduced | How long a block lasted. Last good request 2026-12-29 22:54 IST, refused at 23:18 after 32 caption requests at once. One request every two to six hours after that: refused 10 times (9 IpBlocked, 1 RequestBlocked), last at 2026-12-30 22:46, and working again at 2026-12-31 00:45. |
 | 2026-12-29 | home network, India (residential) | 1.2.6 | Reproduced | translate().fetch() raised IpBlocked 8 times out of 8 on seven videos (es, de, fr, hi, pt, ja), with manual and with automatic captions, while the original captions downloaded 9 times out of 9 in alternating requests. Asking for the translation first made no difference. An eighth video (jNQXAC9IVRw) raised NotTranslatable. |
 | 2026-12-24 | home network, India (residential) | 1.2.6 | Reproduced | translate("es").fetch() raised IpBlocked 6 times out of 6 on two videos (gQmPD4I62rU, arj7oStGLkU), while the original captions downloaded before and after. One more try after a 60 second wait also failed. After about 30 caption requests in 45 minutes the original captions raised IpBlocked too. |
 | 2026-12-21 | GitHub Actions runner (ubuntu-latest, hosted cloud IP) | 1.2.6 | Reproduced | raised while trying the TranscriptsDisabled repro |

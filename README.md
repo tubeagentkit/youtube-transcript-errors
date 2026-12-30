@@ -9,7 +9,7 @@ Covered so far: every error class in [youtube-transcript-api](https://github.com
 <!-- errors-table:start -->
 | Error | Base class | Status | Page |
 |---|---|---|---|
-| `IpBlocked` | `RequestBlocked` | Reproduced on 2026-12-29 | [IpBlocked](errors/ipblocked.md) |
+| `IpBlocked` | `RequestBlocked` | Reproduced on 2026-12-31 | [IpBlocked](errors/ipblocked.md) |
 | `RequestBlocked` | `CouldNotRetrieveTranscript` | Reproduced on 2026-12-14 | [RequestBlocked](errors/requestblocked.md) |
 | `TranscriptsDisabled` | `CouldNotRetrieveTranscript` | Reproduced on 2026-12-29 | [TranscriptsDisabled](errors/transcriptsdisabled.md) |
 | `NoTranscriptFound` | `CouldNotRetrieveTranscript` | Reproduced on 2026-12-29 | [NoTranscriptFound](errors/notranscriptfound.md) |
@@ -34,7 +34,7 @@ Covered so far: every error class in [youtube-transcript-api](https://github.com
 
 The most common failures (`IpBlocked`, `RequestBlocked`) say something about the network the request came from, not about the video. One exception: if only `translate()` fails, YouTube is refusing the translated captions, see [IpBlocked](errors/ipblocked.md). In rough order of effort:
 
-1. Wait and retry later with a back-off instead of a tight loop. How long a block lasts varies: on one home IP we saw a block lift after roughly 25 minutes and return soon after requests resumed at about ten a minute, so slow down well below that.
+1. Wait and retry later with a back-off instead of a tight loop. How long a block lasts varies: on one home IP we saw one block lift after roughly 25 minutes and another after about a day. The first returned soon after requests resumed at about ten a minute, so slow down well below that.
 2. Run from a different network. A home or office connection is treated differently from a cloud server.
 3. Send requests through a proxy provider. [youtube-transcript-api supports proxy configuration](https://github.com/jdepoix/youtube-transcript-api#working-around-ip-bans-requestblocked-or-ipblocked-exception).
 4. Cache what you fetch and fetch each video once.

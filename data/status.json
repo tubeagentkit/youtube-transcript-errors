@@ -329,6 +329,13 @@
   "IpBlocked": {
     "runs": [
       {
+        "date": "2026-12-31",
+        "env": "home network, India (residential)",
+        "lib_version": "1.2.6",
+        "result": "reproduced",
+        "observed": "How long a block lasted. Last good request 2026-12-29 22:54 IST, refused at 23:18 after 32 caption requests at once. One request every two to six hours after that: refused 10 times (9 IpBlocked, 1 RequestBlocked), last at 2026-12-30 22:46, and working again at 2026-12-31 00:45."
+      },
+      {
         "date": "2026-12-29",
         "env": "home network, India (residential)",
         "lib_version": "1.2.6",
