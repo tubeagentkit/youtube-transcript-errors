@@ -2,7 +2,7 @@
 
 What each error from a YouTube transcript library means, what triggers it, how to reproduce it, and what to do about it. Each page is named after the exact error string, so you can search for it.
 
-Covered so far: every error class in [youtube-transcript-api](https://github.com/jdepoix/youtube-transcript-api) 1.2.6 (17 concrete error classes: 14 that can be raised and 3 legacy cookie classes that never are, plus two base classes). What yt-dlp prints is added where it was observed, and the npm package youtube-transcript has [its own section](#javascript-youtube-transcript-on-npm). Other tools are welcome by pull request.
+Covered so far: every error class in [youtube-transcript-api](https://github.com/jdepoix/youtube-transcript-api) 1.2.6 (17 concrete error classes: 14 that can be raised and 3 legacy cookie classes that never are, plus two base classes). What yt-dlp prints is added where it was observed, and the npm package youtube-transcript has [its own section](#javascript-youtube-transcript-on-npm), as do [pytube's HTTP Error 400](#pytube-http-error-400-bad-request) and [yt-dlp's JavaScript runtime warning](#yt-dlp-no-supported-javascript-runtime-could-be-found). Other tools are welcome by pull request.
 
 ## Errors
 
@@ -149,6 +149,39 @@ youtube-transcript-plus 2.0.6 accepts Shorts links as they are.
 **Timestamps can change unit.** `offset` and `duration` are in milliseconds when YouTube sends captions in its newer format (`<p t="1500" d="2000">`), and in seconds when it sends the older one (`<text start="1.5" dur="2">`). The package does not say which one you got, and 1.2.1 always gave seconds, so an upgrade can change your numbers. We [reported it with a test and a workaround](https://github.com/Kakulukian/youtube-transcript/issues/56).
 
 `node verify/youtube-transcript-npm.mjs` checks all of this without contacting YouTube. How to fix each case and keep the package: [youtube-transcript not working](https://getyoutubetranscript.com/blog/youtube-transcript-npm-not-working).
+
+## pytube: HTTP Error 400: Bad Request
+
+Most likely an old version. Run on 2027-01-01 from a home connection in India, same video, same code (`title`, `captions`, `generate_srt_captions()`):
+
+| pytube | Released | Result |
+|---|---|---|
+| 15.0.0 | 2023-05-07 | `urllib.error.HTTPError: HTTP Error 400: Bad Request`, already for `title` |
+| 15.1.0 | 2026-12-21 | Works |
+| 17.1.0 | 2026-12-27 | Works |
+
+pytube had no release between those first two dates, so older answers that say upgrading does not help were right when they were written. Now it does:
+
+```bash
+python -m pip install --upgrade pytube
+python -m pip show pytube   # 15.1.0 or newer
+```
+
+What pip installs depends on your Python: 17.1.0 on 3.11 and later, 15.1.0 on 3.10, and **still 15.0.0 on 3.9 and older**. There, upgrade Python or use [pytubefix](https://github.com/JuanBindez/pytubefix) (Python 3.7 and later; 11.5.0 read the same video).
+
+**An empty caption list is a different problem.** When YouTube blocks your network, pytube 17.1.0 returns no captions instead of raising an error. Call `video.check_availability()` to see the reason, then see [When YouTube blocks your requests](#when-youtube-blocks-your-requests).
+
+## yt-dlp: No supported JavaScript runtime could be found
+
+The full line starts with `WARNING: [youtube] No supported JavaScript runtime could be found. Only deno is enabled by default`. It is a warning, not an error, and **for subtitles alone we did not need the runtime**.
+
+Run on 2027-01-01 with yt-dlp 2026.12.12 from a home connection: the English subtitles of three videos, once with Deno and once with `--no-js-runtimes`, in swapped order. Both ways saved all six files, and each pair was identical.
+
+```bash
+yt-dlp --no-js-runtimes --skip-download --write-subs --write-auto-subs --sub-langs "en-orig,en" -i "https://www.youtube.com/watch?v=VIDEO_ID"
+```
+
+To download the video itself, install a runtime: the same warning says some formats may be missing. yt-dlp's own page is [EJS](https://github.com/yt-dlp/yt-dlp/wiki/EJS).
 
 ## How the repros are verified
 
