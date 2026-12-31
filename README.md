@@ -2,7 +2,7 @@
 
 What each error from a YouTube transcript library means, what triggers it, how to reproduce it, and what to do about it. Each page is named after the exact error string, so you can search for it.
 
-Covered so far: every error class in [youtube-transcript-api](https://github.com/jdepoix/youtube-transcript-api) 1.2.6 (17 concrete error classes: 14 that can be raised and 3 legacy cookie classes that never are, plus two base classes). What yt-dlp prints is added where it was observed, and the npm package youtube-transcript has [its own section](#javascript-youtube-transcript-on-npm), as do [pytube's HTTP Error 400](#pytube-http-error-400-bad-request) and [yt-dlp's JavaScript runtime warning](#yt-dlp-no-supported-javascript-runtime-could-be-found). Other tools are welcome by pull request.
+Covered so far: every error class in [youtube-transcript-api](https://github.com/jdepoix/youtube-transcript-api) 1.2.6 (17 concrete error classes: 14 that can be raised and 3 legacy cookie classes that never are, plus two base classes). What yt-dlp prints is added where it was observed, and the npm package youtube-transcript has [its own section](#javascript-youtube-transcript-on-npm), as do [pytube's HTTP Error 400](#pytube-http-error-400-bad-request) and two messages from yt-dlp: [the JavaScript runtime warning](#yt-dlp-no-supported-javascript-runtime-could-be-found) and ["The page needs to be reloaded"](#yt-dlp-the-page-needs-to-be-reloaded). Other tools are welcome by pull request.
 
 ## Errors
 
@@ -182,6 +182,19 @@ yt-dlp --no-js-runtimes --skip-download --write-subs --write-auto-subs --sub-lan
 ```
 
 To download the video itself, install a runtime: the same warning says some formats may be missing. yt-dlp's own page is [EJS](https://github.com/yt-dlp/yt-dlp/wiki/EJS).
+
+## yt-dlp: The page needs to be reloaded
+
+The full line is `ERROR: [youtube] VIDEO_ID: The page needs to be reloaded.` It stops everything for that video, subtitles included. **Update yt-dlp to 2026.12.06 or newer.** We have not seen this error ourselves; the table comes from yt-dlp's changelog and pull requests, read on 2027-01-01.
+
+| Version | What changed |
+|---|---|
+| 2026.08.19 | Still failing in December, on some networks and not on others ([a report with both results](https://github.com/Panniantong/Agent-Reach/issues/1051)) |
+| 2026.10.21 | First fix: a different default client ([#17805](https://github.com/yt-dlp/yt-dlp/pull/17805)) |
+| 2026.12.06 | "Properly fixes" the main report, in the maintainer's words ([#18135](https://github.com/yt-dlp/yt-dlp/pull/18135)) |
+
+- **Updated, and still there?** Many programs bring their own copy of yt-dlp, so updating yours changes nothing for them. Inside the program's Python environment, `python -m pip show yt-dlp` tells you which version it uses.
+- **Passing cookies?** Try the same public video without `--cookies` or `--cookies-from-browser`. yt-dlp's maintainers tied the [March 2026 wave](https://github.com/yt-dlp/yt-dlp/issues/16212) to logged-in cookies and "made for kids" videos.
 
 ## How the repros are verified
 
