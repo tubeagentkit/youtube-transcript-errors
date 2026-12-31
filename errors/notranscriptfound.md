@@ -24,6 +24,8 @@ Checked on 2026-10-18 with video `8YIZ_2QA1P8`, whose only track is `es-ES`: `Yo
 
 Call `list(video_id)` first to see the exact codes, or pass every variant you accept, for example `languages=["es", "es-ES", "es-419"]`.
 
+Dubbed videos can raise it too. `fetch(video_id)` asks for `en`, and on the Japanese video `ADYYGLTV6oI` the captions of YouTube's automatic English dub are coded `en-US`, so the default call failed on 2026-12-31. `languages=["ja"]` returned the original words. On the Korean video `D6RS99ah6Mg` the default call raised nothing and returned the text of the English dub; `languages=["ko"]` returned the Korean. Pass the language spoken in the video. If you do not know it, `yt-dlp --print language` with the video URL prints it.
+
 ## Reproduce
 
 Video ID: `jNQXAC9IVRw`

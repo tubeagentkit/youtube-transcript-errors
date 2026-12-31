@@ -104,6 +104,8 @@ errors:
       Checked on 2026-10-18 with video `8YIZ_2QA1P8`, whose only track is `es-ES`: `YouTubeTranscriptApi().fetch("8YIZ_2QA1P8", languages=["es"])` raises `NoTranscriptFound`, and `languages=["es-ES"]` works. yt-dlp behaves the same way: `--sub-langs es` prints `There are no subtitles for the requested languages` and exits with status 0, while the pattern `--sub-langs "es(-[A-Z0-9]+)?"` downloads the `es-ES` track. Note that yt-dlp exits successfully when it finds nothing, so check that a subtitle file was actually written.
 
       Call `list(video_id)` first to see the exact codes, or pass every variant you accept, for example `languages=["es", "es-ES", "es-419"]`.
+
+      Dubbed videos can raise it too. `fetch(video_id)` asks for `en`, and on the Japanese video `ADYYGLTV6oI` the captions of YouTube's automatic English dub are coded `en-US`, so the default call failed on 2026-12-31. `languages=["ja"]` returned the original words. On the Korean video `D6RS99ah6Mg` the default call raised nothing and returned the text of the English dub; `languages=["ko"]` returned the Korean. Pass the language spoken in the video. If you do not know it, `yt-dlp --print language` with the video URL prints it.
     repro:
       kind: video
       video_id: "jNQXAC9IVRw"
