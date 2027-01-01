@@ -93,7 +93,25 @@ session.trust_env = False
 ytt_api = YouTubeTranscriptApi(proxy_config=proxy_config, http_client=session)
 ```
 
-`python verify/outside_errors.py` checks this section and the next one without contacting YouTube.
+`python verify/outside_errors.py` checks the points above and the section on older code without contacting YouTube.
+
+### No error, but not the words that were said
+
+`fetch(video_id)` asks for `en`. Many videos now carry automatic captions for YouTube's automatic dubs, so the call can succeed and return the text of an English dub. On the Korean video `D6RS99ah6Mg` the default call returned English automatic captions, and `languages=["ko"]` returned the Korean (checked on 2027-01-02 with 1.2.6).
+
+This became common in July 2026. In a sample with one video per channel and month, about 48% of videos uploaded since then have automatic captions in two or more languages, against about 6% of those uploaded from January to May 2026 ([YouTube caption statistics](https://getyoutubetranscript.com/blog/youtube-captions-by-the-numbers), on the maintainers' blog).
+
+The library does not say which automatic track is the original. So when there is more than one, name the spoken language yourself:
+
+```python
+from youtube_transcript_api import YouTubeTranscriptApi
+
+ytt_api = YouTubeTranscriptApi()
+automatic = [t.language_code for t in ytt_api.list(video_id) if t.is_generated]
+if len(automatic) > 1:
+    print("Probably dubbed, automatic captions in:", automatic)
+transcript = ytt_api.fetch(video_id, languages=["ko"])  # the language spoken in the video
+```
 
 ## Errors from code written for an older version
 
