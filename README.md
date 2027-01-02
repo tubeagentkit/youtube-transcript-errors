@@ -113,6 +113,28 @@ if len(automatic) > 1:
 transcript = ytt_api.fetch(video_id, languages=["ko"])  # the language spoken in the video
 ```
 
+### No error, but words or punctuation are missing
+
+You may have the automatic captions of a video whose creator also wrote their own. `fetch(video_id)` asks for exactly `en`. Captions the creator saved as `en-US`, `en-GB` or `en-IN` do not match, so an automatic `en` track is returned instead. The library does this on purpose and [leaves the choice between regions to you](https://github.com/jdepoix/youtube-transcript-api/issues/283).
+
+Checked on 2027-01-02 with 1.2.6:
+
+| Video | `fetch(video_id)` | The creator's captions |
+|---|---|---|
+| `H1bGw3pLH0U` | `en`, automatic, 19 words | `en-IN`, 539 words |
+| `70ix8wAvM8A` | `en`, automatic, 3,688 words | `en-GB`, 3,503 words |
+
+In a sample of 1,990 videos with English captions by the creator, 122 (6%) had them only under a region code, next to an automatic `en` track. This takes the creator's captions when there are any:
+
+```python
+from youtube_transcript_api import YouTubeTranscriptApi
+
+tracks = YouTubeTranscriptApi().list(video_id)
+english = [t for t in tracks if t.language_code.split("-")[0] == "en"]
+english.sort(key=lambda t: t.is_generated)  # the creator's own captions first
+transcript = english[0].fetch()  # IndexError: the video has no English captions
+```
+
 ## Errors from code written for an older version
 
 Version 1.2.0 removed `get_transcript()`, `get_transcripts()` and `list_transcripts()`. Many older tutorials and scripts still use them. Fixing the first error often leads to the next one. Checked on 2026-12-30 with youtube-transcript-api 1.2.6:
